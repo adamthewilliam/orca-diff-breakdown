@@ -16,6 +16,7 @@ export const CATEGORY_COLORS: Record<Mode, Record<CategoryId, string>> = {
     cicd: '#3fa7c9',
     config: '#ef7fae',
     dependencies: '#9aa5b1',
+    agents: '#a5d46a',
     docs: '#7fc8c0',
     generated: '#6b6f76'
   },
@@ -27,6 +28,7 @@ export const CATEGORY_COLORS: Record<Mode, Record<CategoryId, string>> = {
     cicd: '#137f9f',
     config: '#c93a75',
     dependencies: '#66717d',
+    agents: '#5a8a1f',
     docs: '#2a8f84',
     generated: '#868c94'
   }

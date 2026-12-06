@@ -8,6 +8,7 @@ export type CategoryId =
   | 'cicd'
   | 'config'
   | 'dependencies'
+  | 'agents'
   | 'docs'
   | 'generated'
 

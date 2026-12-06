@@ -10,6 +10,7 @@ const CATEGORY_NAMES = {
   cicd: 'CI/CD',
   config: 'Config & rollout',
   dependencies: 'Dependencies',
+  agents: 'AI agents',
   docs: 'Docs',
   generated: 'Generated'
 } satisfies Record<CategoryId, string>
@@ -130,6 +131,27 @@ export const COMMON_RULES: RuleSet = {
     '**/feature_flags*',
     '**/feature-flags/**',
     '**/flags/**'
+  ],
+  // Instructions, skills, rules and settings for coding agents: they steer agents, not the product.
+  agents: [
+    '**/.agents/**',
+    '**/.claude/**',
+    '**/.cursor/**',
+    '**/.windsurf/**',
+    '**/.codex/**',
+    '**/.gemini/**',
+    '**/.github/copilot-instructions.md',
+    '**/.github/instructions/**',
+    '**/.github/prompts/**',
+    'AGENTS.md',
+    'CLAUDE.md',
+    'CLAUDE.local.md',
+    'GEMINI.md',
+    'SKILL.md',
+    '.cursorrules',
+    '.windsurfrules',
+    '.clinerules',
+    '.mcp.json'
   ],
   docs: ['*.md', '*.mdx', '*.rst', '*.adoc', '**/docs/**', '**/doc/**', 'LICENSE*', 'CHANGELOG*', 'NOTICE*']
 }
@@ -286,6 +308,7 @@ export const ECOSYSTEMS: readonly Ecosystem[] = [
 /** Which category wins when a file matches several: earlier wins. `runtime` is never matched. */
 export const PRECEDENCE: readonly CategoryId[] = [
   'generated',
+  'agents',
   'migrations',
   'cicd',
   'dependencies',

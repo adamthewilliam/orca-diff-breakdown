@@ -5,7 +5,8 @@ you can tell at a glance whether it's mostly code, mostly tests, or hiding a mig
 
 <img src="assets/panels.png" width="864" alt="The Diff Breakdown panel twice: collapsed, with a share bar and one row per kind of change, and with three groups open, listing their files with folder, lines changed and status">
 
-Kinds: Runtime, Tests, Contracts, DB migrations, CI/CD, Config & rollout, Dependencies and Docs.
+Kinds: Runtime, Tests, Contracts, DB migrations, CI/CD, Config & rollout, Dependencies, AI agents
+and Docs.
 Generated files are listed but not counted.
 
 It compares everything in the working tree (committed, staged, unstaged and untracked) with the
@@ -50,7 +51,7 @@ Add `.orca/diff-breakdown.json` at the repo root. Contracts are the usual thing 
 ```
 
 - `category`: `runtime`, `tests`, `contracts`, `migrations`, `cicd`, `config`, `dependencies`,
-  `docs` or `generated`.
+  `agents`, `docs` or `generated`.
 - `paths`: case-insensitive globs. Without a `/` a glob matches the file name in any folder
   (`*.proto`); with one it's anchored at the repo root. `**` crosses folders, `*` doesn't.
 - `"presets": false` drops the built-in rules and keeps only yours.
@@ -58,7 +59,9 @@ Add `.orca/diff-breakdown.json` at the repo root. Contracts are the usual thing 
 Your rules win. Next comes `.gitattributes` (`linguist-generated` and `linguist-vendored` mean
 Generated, `linguist-documentation` means Docs), then built-in presets for Rust, TypeScript/JavaScript,
 Python, Go, JVM, .NET, Swift, Ruby, PHP and Elixir. Files named `*.gen.*` or `*.generated.*`, or in a
-`__generated__` folder, count as Generated in every repo. Anything left over is Runtime.
+`__generated__` folder, count as Generated in every repo. Agent instructions, skills and settings
+(`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `.agents/`, `.claude/`, `.cursor/` and the like) count as
+AI agents. Anything left over is Runtime.
 
 ## Limits
 

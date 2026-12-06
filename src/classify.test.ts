@@ -53,7 +53,12 @@ test('Rust + TypeScript repo: monorepo paths land in the expected categories', (
     ['config/feature_flags.toml', 'config'],
     ['rustfmt.toml', 'config'],
     ['docs/architecture.md', 'docs'],
-    ['CLAUDE.md', 'docs'],
+    ['CLAUDE.md', 'agents'],
+    ['.agents/skills/gpui/references/entity-api.md', 'agents'],
+    ['.agents/skills/gpui/tests/example.md', 'agents'],
+    ['apps/web/.claude/settings.json', 'agents'],
+    ['.github/copilot-instructions.md', 'agents'],
+    ['README.md', 'docs'],
     ['apps/web/src/index.ts', 'runtime']
   ]
   for (const [path, expected] of cases) assert.equal(classify(path), expected, path)
